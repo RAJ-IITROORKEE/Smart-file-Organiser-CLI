@@ -1,8 +1,15 @@
 {
-  "Images": [".jpg", ".jpeg", ".png", ".gif"],
-  "Documents": [".pdf", ".docx", ".txt"],
-  "Videos": [".mp4", ".mkv"],
-  "Music": [".mp3", ".wav"],
-  "Archives": [".zip", ".rar"],
-  "Code": [".py", ".java", ".cpp"]
+  "Images": [".jpg", ".jpeg", ".png", ".gif", ".bmp", ".svg", ".webp", ".ico", ".tiff"],
+  "Documents": [".pdf", ".docx", ".doc", ".txt", ".rtf", ".odt", ".tex"],
+  "Spreadsheets": [".xlsx", ".xls", ".csv", ".ods"],
+  "Presentations": [".pptx", ".ppt", ".odp", ".key"],
+  "Videos": [".mp4", ".mkv", ".avi", ".mov", ".wmv", ".flv", ".webm"],
+  "Music": [".mp3", ".wav", ".flac", ".aac", ".ogg", ".wma", ".m4a"],
+  "Archives": [".zip", ".rar", ".7z", ".tar", ".gz", ".bz2", ".xz"],
+  "Code": [".py", ".java", ".cpp", ".c", ".js", ".ts", ".html", ".css", ".php", ".rb", ".go", ".rs"],
+  "Executables": [".exe", ".msi", ".app", ".deb", ".rpm", ".apk"],
+  "Ebooks": [".epub", ".mobi", ".azw", ".azw3"],
+  "Databases": [".db", ".sqlite", ".sql", ".mdb"],
+  "Fonts": [".ttf", ".otf", ".woff", ".woff2"],
+  "3D Models": [".obj", ".fbx", ".stl", ".blend", ".3ds"]
 }

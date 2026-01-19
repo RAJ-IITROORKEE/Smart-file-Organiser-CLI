@@ -16,6 +16,10 @@
     "to": "sample_folder\\Images\\deepseek_mermaid_20260112_14bd54.png"
   },
   {
+    "from": "D:\\python programs\\useful tool application\\smart-file-organizer\\sample_folder\\document.pdf",
+    "to": "sample_folder\\Documents\\document.pdf"
+  },
+  {
     "from": "D:\\python programs\\useful tool application\\smart-file-organizer\\sample_folder\\draft LOR.docx",
     "to": "sample_folder\\Documents\\draft LOR.docx"
   },
@@ -33,7 +37,7 @@
   },
   {
     "from": "D:\\python programs\\useful tool application\\smart-file-organizer\\sample_folder\\IITR_Logo.webp",
-    "to": "sample_folder\\Others\\IITR_Logo.webp"
+    "to": "sample_folder\\Images\\IITR_Logo.webp"
   },
   {
     "from": "D:\\python programs\\useful tool application\\smart-file-organizer\\sample_folder\\personal_statement (2).docx",
@@ -68,7 +72,39 @@
     "to": "sample_folder\\Documents\\sem5.pdf"
   },
   {
+    "from": "D:\\python programs\\useful tool application\\smart-file-organizer\\sample_folder\\test.txt",
+    "to": "sample_folder\\Documents\\test.txt"
+  },
+  {
+    "from": "D:\\python programs\\useful tool application\\smart-file-organizer\\sample_folder\\test1.txt",
+    "to": "sample_folder\\Documents\\test1.txt"
+  },
+  {
+    "from": "D:\\python programs\\useful tool application\\smart-file-organizer\\sample_folder\\test2.jpg",
+    "to": "sample_folder\\Images\\test2.jpg"
+  },
+  {
+    "from": "D:\\python programs\\useful tool application\\smart-file-organizer\\sample_folder\\test3.py",
+    "to": "sample_folder\\Code\\test3.py"
+  },
+  {
     "from": "D:\\python programs\\useful tool application\\smart-file-organizer\\sample_folder\\transcript_10382.pdf",
     "to": "sample_folder\\Documents\\transcript_10382.pdf"
+  },
+  {
+    "from": "D:\\python programs\\useful tool application\\smart-file-organizer\\sample_folder\\Projects\\code1.py",
+    "to": "sample_folder\\Projects\\Code\\code1.py"
+  },
+  {
+    "from": "D:\\python programs\\useful tool application\\smart-file-organizer\\sample_folder\\Projects\\code2.java",
+    "to": "sample_folder\\Projects\\Code\\code2.java"
+  },
+  {
+    "from": "D:\\python programs\\useful tool application\\smart-file-organizer\\sample_folder\\Projects\\image.png",
+    "to": "sample_folder\\Projects\\Images\\image.png"
+  },
+  {
+    "from": "D:\\python programs\\useful tool application\\smart-file-organizer\\sample_folder\\Projects\\readme.txt",
+    "to": "sample_folder\\Projects\\Documents\\readme.txt"
   }
 ]
