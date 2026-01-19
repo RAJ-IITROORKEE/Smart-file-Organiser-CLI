@@ -1,0 +1,8 @@
+{
+  "Images": [".jpg", ".jpeg", ".png", ".gif"],
+  "Documents": [".pdf", ".docx", ".txt"],
+  "Videos": [".mp4", ".mkv"],
+  "Music": [".mp3", ".wav"],
+  "Archives": [".zip", ".rar"],
+  "Code": [".py", ".java", ".cpp"]
+}
