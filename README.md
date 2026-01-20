@@ -1,53 +1,653 @@
 # 🚀 Smart File Organizer CLI
 
 ## 📌 Problem Statement
-Over time, folders like **Downloads** or **Desktop** become cluttered with files of different types, making it difficult to find documents and maintain organization. Manually sorting files is repetitive, time-consuming, and error-prone.
 
-The **Smart File Organizer CLI** is a powerful command-line utility that automatically organizes files, finds duplicates, cleans up empty folders, searches files by criteria, and performs bulk renaming operations - all designed to solve real-world file management challenges.
+### The Challenge
+Over time, folders like **Downloads**, **Desktop**, or **Documents** become cluttered with hundreds of files of different types, making it extremely difficult to:
+- Find specific documents when needed
+- Identify duplicate files wasting disk space
+- Maintain organized folder structures
+- Manage files efficiently across nested directories
+
+**Manual file organization** is:
+- ⏰ **Time-consuming** - Sorting hundreds of files takes hours
+- 🔄 **Repetitive** - Same task done over and over
+- ❌ **Error-prone** - Easy to move wrong files or lose track
+- 😓 **Tedious** - Boring work that nobody enjoys
+
+### The Solution
+The **Smart File Organizer CLI** is a comprehensive command-line utility that solves all these file management challenges with powerful automation:
+- 🗂️ **Automatic organization** by type, date, or size
+- 🔍 **Intelligent search** with multiple criteria
+- 🗑️ **Duplicate detection** and removal
+- 🧹 **Cleanup tools** for empty folders
+- ✏️ **Bulk operations** for renaming hundreds of files
+- 📊 **Analytics** to understand your file distribution
+- 🔄 **Flexible workflows** - organize, unpack, and reorganize as needed
 
 ---
 
-## 🎯 Features
+## 🎯 Key Features
 
 ### 📂 File Organization
-- Organize files by **file extension**, **date**, or **size**
-- **Recursive organization** - organize files in nested subdirectories
-- **Unpack feature** - flatten organized folders back to root
-- Configurable categorization rules using JSON
-- **Dry-run mode** to preview changes safely
-- Handles duplicate filenames automatically
-- Logs all file movements with undo capability
+- **3 Organization Modes**: by extension, date, or size
+- **Recursive organization**: organize entire folder trees including subdirectories
+- **Nested folder support**: organize specific subfolders (e.g., `Downloads/Documents`)
+- **Unpack feature**: flatten organized folders back to root for re-organization
+- **Configurable rules**: customize file categorization via JSON
+- **Smart duplicate handling**: automatic name collision resolution
+- **Undo capability**: restore files to original locations
 
 ### 🔍 Advanced Search
-- Search files by name pattern, extension, size range
-- Find files modified within specific time periods
-- Search for text content within files
-- Display detailed file information
+- Search by filename patterns 
+- Filter by file extension
+- Size range filtering (min/max in MB)
+- Modified date filtering (last N days)
+- Content search within text files
+- Combined criteria for precise results
 
 ### 🗑️ Duplicate Management
-- Find duplicate files using MD5 hash comparison
-- Show wasted disk space from duplicates
-- Option to automatically delete duplicates (keeping one copy)
-- Recursive scanning through subdirectories
+- MD5 hash-based detection (100% accurate)
+- Shows wasted disk space
+- Optional automatic deletion (keeps one copy)
+- Recursive scanning through all subdirectories
 
 ### 🧹 Cleanup Tools
 - Remove empty folders recursively
-- Safe cleanup with dry-run preview
-- Automatic bottom-up folder removal
-- **Unpack organized files** back to root directory
+- Unpack/flatten organized directories
+- Safe dry-run preview mode
 
 ### ✏️ Bulk Rename
-- Rename files using regex patterns
-- Add prefix or suffix to multiple files
+- Regex pattern find & replace
+- Add prefix/suffix to filenames
 - Sequential numbering (001, 002, 003...)
-- Rename files based on modification date
-- Custom date format support
+- Rename by modification date with custom formats
+- Preview all changes before applying
 
 ### 📊 Statistics & Analysis
-- Analyze folder contents and file distribution
-- View file type breakdown with percentages
-- Size distribution analysis
-- Find largest files quickly
+- Total files and size analysis
+- File type distribution (top 10)
+- Size category breakdown
+- Largest files identification
+- Percentage-based reporting
+
+---
+
+## 🛠️ Technologies Used
+
+### Core Libraries
+- **Python 3.x** - Core programming language
+- **pathlib** - Modern file path handling and operations
+- **shutil** - High-level file operations
+- **hashlib** - MD5 hashing for duplicate detection
+- **argparse** - CLI argument parsing
+- **json** - Configuration management
+- **logging** - Operation history and debugging
+- **re** - Regular expressions for pattern matching
+- **datetime** - Date-based operations and formatting
+- **collections** - Data structure utilities (defaultdict)
+
+### Python Standard Library Only
+This project uses **only Python standard library** - no external dependencies required! This ensures:
+- ✅ Easy installation
+- ✅ No dependency conflicts
+- ✅ Works on any Python 3.x installation
+- ✅ Lightweight and portable
+
+---
+
+## 📋 Installation & Setup
+
+### Prerequisites
+- Python 3.6 or higher installed on your system
+
+### Installation
+```bash
+# Clone the repository
+git clone https://github.com/RAJ-IITROORKEE/Smart-file-Organiser-CLI.git
+
+# Navigate to project directory
+cd smart-file-organizer
+
+# Ready to use! No additional installations needed
+python main.py --help
+```
+
+---
+
+## 🚀 How to Run
+
+### View All Commands
+```bash
+python main.py --help
+```
+
+### Basic Usage Pattern
+```bash
+python main.py <command> <path> [options]
+```
+
+---
+
+## 📖 Complete Command Reference
+
+### 1️⃣ ORGANIZE - Organize Files
+
+**Syntax:**
+```bash
+python main.py organize <directory> [--by MODE] [--recursive] [--dry-run]
+```
+
+**Options:**
+- `--by` : Organization mode (`extension`, `date`, `size`) - default: `extension`
+- `--recursive` : Organize files in all subdirectories
+- `--dry-run` : Preview changes without moving files
+
+**Examples:**
+```bash
+# Organize by file type (default)
+python main.py organize ./Downloads
+
+# Organize by modification date
+python main.py organize ./Photos --by date
+
+# Organize by file size
+python main.py organize ./Documents --by size
+
+# Organize specific nested folder
+python main.py organize ./Downloads/Documents --by extension
+
+# Organize entire folder tree recursively
+python main.py organize ./Projects --recursive
+
+# Preview changes without moving files
+python main.py organize ./Desktop --dry-run
+```
+
+**What it does:**
+- **Extension mode**: Creates folders like `Images/`, `Documents/`, `Videos/` based on file extensions
+- **Date mode**: Creates folders like `2026/January/` based on modification date
+- **Size mode**: Creates folders like `Small (< 1MB)/`, `Medium (1-50MB)/` based on file size
+
+---
+
+### 2️⃣ UNPACK - Flatten Organized Folders
+
+**Syntax:**
+```bash
+python main.py unpack <directory> [--dry-run]
+```
+
+**Options:**
+- `--dry-run` : Preview changes without moving files
+
+**Examples:**
+```bash
+# Unpack all files back to root folder
+python main.py unpack ./Downloads
+
+# Preview what would be unpacked
+python main.py unpack ./Projects --dry-run
+```
+
+**What it does:**
+- Moves ALL files from subdirectories back to the root folder
+- Deletes empty folders after unpacking
+- Perfect for re-organizing with a different method
+
+**Common Workflow:**
+```bash
+# Organized by extension, want to reorganize by date
+python main.py organize ./Photos --by extension    # First organization
+python main.py unpack ./Photos                      # Flatten back
+python main.py organize ./Photos --by date          # Reorganize by date
+```
+
+---
+
+### 3️⃣ UNDO - Undo Last Organization
+
+**Syntax:**
+```bash
+python main.py undo
+```
+
+**Examples:**
+```bash
+# Restore files to their original locations
+python main.py undo
+```
+
+**What it does:**
+- Restores files moved by the last `organize` command
+- Uses history stored in `logs/history.json`
+- Only works for the most recent organize operation
+
+---
+
+### 4️⃣ DUPLICATES - Find & Remove Duplicate Files
+
+**Syntax:**
+```bash
+python main.py duplicates <directory> [--delete]
+```
+
+**Options:**
+- `--delete` : Automatically delete duplicates (keeps one copy)
+
+**Examples:**
+```bash
+# List all duplicate files
+python main.py duplicates ./Documents
+
+# Find and delete duplicates (keeps one copy)
+python main.py duplicates ./Downloads --delete
+```
+
+**What it does:**
+- Scans all files recursively
+- Uses MD5 hash comparison (100% accurate)
+- Groups duplicates together
+- Shows wasted disk space
+- Optionally deletes duplicates while keeping one copy
+
+---
+
+### 5️⃣ CLEANUP - Remove Empty Folders
+
+**Syntax:**
+```bash
+python main.py cleanup <directory> [--dry-run]
+```
+
+**Options:**
+- `--dry-run` : Preview what would be deleted
+
+**Examples:**
+```bash
+# Remove all empty folders
+python main.py cleanup ./Downloads
+
+# Preview which folders would be deleted
+python main.py cleanup ./Projects --dry-run
+```
+
+**What it does:**
+- Recursively finds and removes empty directories
+- Bottom-up deletion (deepest folders first)
+- Safe for nested folder structures
+
+---
+
+### 6️⃣ SEARCH - Find Files by Criteria
+
+**Syntax:**
+```bash
+python main.py search <directory> [--name PATTERN] [--extension EXT] 
+                      [--size-min MB] [--size-max MB] 
+                      [--modified-days N] [--content TEXT]
+```
+
+**Options:**
+- `--name` : Filename pattern (supports wildcards like `*.txt`, `report*`)
+- `--extension` : File extension (e.g., `.pdf`, `.jpg`)
+- `--size-min` : Minimum file size in MB
+- `--size-max` : Maximum file size in MB
+- `--modified-days` : Files modified within last N days
+- `--content` : Search for text content within files
+
+**Examples:**
+```bash
+# Find all PDF files
+python main.py search ./Documents --extension .pdf
+
+# Find large files (over 100MB)
+python main.py search ./Downloads --size-min 100
+
+# Find files modified in last 7 days
+python main.py search ./Projects --modified-days 7
+
+# Find files by name pattern
+python main.py search ./Documents --name "report*"
+
+# Search for text content
+python main.py search ./Documents --content "budget 2024"
+
+# Combine multiple criteria
+python main.py search ./Downloads --extension .pdf --size-min 5 --size-max 50
+```
+
+**What it does:**
+- Recursively searches through all subdirectories
+- Displays matching files with size and modification date
+- Supports complex queries with multiple filters
+
+---
+
+### 7️⃣ RENAME - Bulk Rename Files
+
+**Syntax:**
+```bash
+python main.py rename <directory> [--prefix TEXT] [--suffix TEXT] 
+                      [--pattern REGEX] [--replacement TEXT]
+                      [--sequential] [--by-date] [--date-format FORMAT]
+                      [--dry-run]
+```
+
+**Options:**
+- `--prefix` : Add prefix to all filenames
+- `--suffix` : Add suffix to all filenames (before extension)
+- `--pattern` : Regex pattern to match in filenames
+- `--replacement` : Replacement text for pattern match
+- `--sequential` : Add sequential numbers (001, 002, 003...)
+- `--by-date` : Rename files by modification date
+- `--date-format` : Date format (default: `%Y-%m-%d`)
+- `--dry-run` : Preview changes without renaming
+
+**Examples:**
+```bash
+# Add prefix to all files
+python main.py rename ./Photos --prefix "vacation_"
+
+# Add suffix to filenames
+python main.py rename ./Documents --suffix "_backup"
+
+# Add sequential numbers
+python main.py rename ./Images --sequential
+
+# Find and replace in filenames
+python main.py rename ./Files --pattern "old_name" --replacement "new_name"
+
+# Rename by modification date
+python main.py rename ./Photos --by-date
+
+# Custom date format (YYYYMMDD)
+python main.py rename ./Photos --by-date --date-format "%Y%m%d"
+
+# Preview renaming
+python main.py rename ./Files --prefix "new_" --dry-run
+```
+
+**What it does:**
+- Renames files only in the specified directory (not recursive)
+- Handles duplicate names automatically
+- Preserves file extensions
+- Shows before/after for each file
+
+---
+
+### 8️⃣ STATS - Analyze Folder Statistics
+
+**Syntax:**
+```bash
+python main.py stats <directory>
+```
+
+**Examples:**
+```bash
+# Analyze folder contents
+python main.py stats ./Downloads
+
+# Analyze specific subfolder
+python main.py stats ./Projects/2024
+```
+
+**What it does:**
+- Scans all files recursively
+- Shows total files and size
+- File type distribution (top 10 extensions)
+- Size category breakdown
+- Lists 10 largest files with paths
+- Percentage-based statistics
+
+---
+
+## 🎨 Design Decisions
+
+### 1. **Modular Architecture**
+- **Why**: Each feature is a separate module for maintainability
+- **Structure**: `organizer/` contains specialized modules (duplicate_finder, cleanup, search, etc.)
+- **Benefit**: Easy to add new features without affecting existing code
+
+### 2. **Mode-Based Organization**
+- **Why**: Different users have different organization preferences
+- **Implementation**: Base class `OrganizerMode` with specific implementations (ExtensionOrganizer, DateOrganizer, SizeOrganizer)
+- **Benefit**: Extensible system - new modes can be added easily
+
+### 3. **JSON Configuration**
+- **Why**: Users need customizable file categorization
+- **Files**: `config/rules.json` for file type rules, `config/settings.json` for app settings
+- **Benefit**: No code changes needed to customize behavior
+
+### 4. **Dry-Run First Philosophy**
+- **Why**: File operations are risky - users need to preview changes
+- **Implementation**: All destructive operations support `--dry-run` flag
+- **Benefit**: Prevents accidental data loss
+
+### 5. **History & Undo System**
+- **Why**: Users might want to revert organization
+- **Implementation**: `logs/history.json` stores last operation's file movements
+- **Benefit**: Easy rollback of changes
+
+### 6. **Recursive Organization Strategy**
+- **Why**: Users wanted to organize nested folders individually
+- **Implementation**: When recursive flag is set, files in subdirectories are organized within their parent folder, not moved to root
+- **Benefit**: Maintains folder structure while organizing content
+
+### 7. **Unpack Feature**
+- **Why**: Users wanted flexibility to reorganize with different methods
+- **Implementation**: Separate `unpack` command that flattens folder structure
+- **Benefit**: Enables workflow: organize → unpack → reorganize differently
+
+### 8. **MD5-Based Duplicate Detection**
+- **Why**: Filename comparison isn't reliable for duplicates
+- **Implementation**: hashlib.md5() compares file content, not names
+- **Benefit**: 100% accurate duplicate detection
+
+### 9. **Standard Library Only**
+- **Why**: Minimize dependencies and installation complexity
+- **Implementation**: Uses only Python standard library modules
+- **Benefit**: Works on any Python installation without pip installs
+
+### 10. **CLI over GUI**
+- **Why**: Command-line tools are faster, automatable, and scriptable
+- **Implementation**: argparse-based CLI with clear subcommands
+- **Benefit**: Can be used in scripts, cron jobs, and automation workflows
+
+---
+
+## 📁 Project Structure
+
+```
+smart-file-organizer/
+│
+├── main.py                      # Entry point
+├── README.md                    # This file
+├── .gitignore                   # Git ignore rules
+│
+├── config/
+│   ├── rules.json              # File categorization rules (70+ extensions)
+│   └── settings.json           # Application settings
+│
+├── logs/
+│   ├── organizer.log          # Operation logs
+│   └── history.json           # Undo history
+│
+└── organizer/
+    ├── __init__.py
+    ├── cli.py                 # Command-line interface
+    ├── organizer.py           # Core organization logic
+    ├── utils.py               # Utility functions
+    ├── rules.py               # Rule loading
+    ├── history.py             # History management
+    ├── duplicate_finder.py    # Duplicate detection
+    ├── cleanup.py             # Empty folder cleanup
+    ├── search.py              # File search
+    ├── renamer.py             # Bulk renaming
+    ├── unpacker.py            # Unpack/flatten feature
+    └── stats.py               # Folder statistics
+    │
+    └── modes/
+        ├── base.py            # Base organizer class
+        ├── extension.py       # Organize by extension
+        ├── date.py            # Organize by date
+        └── size.py            # Organize by size
+```
+
+---
+
+## 🎯 Real-World Use Cases
+
+### 📚 Student Downloads Organization
+```bash
+# Messy downloads folder with PDFs, images, assignments
+python main.py duplicates ~/Downloads --delete    # Remove duplicates first
+python main.py organize ~/Downloads               # Organize by type
+python main.py cleanup ~/Downloads                # Remove empty folders
+```
+
+### 📸 Photo Management
+```bash
+# Organize vacation photos by date
+python main.py organize ~/Photos/Vacation --by date
+
+# Rename with date prefix
+python main.py rename ~/Photos/Vacation --by-date --date-format "%Y-%m-%d"
+
+# Find duplicate photos
+python main.py duplicates ~/Photos
+```
+
+### 💼 Professional Workflow
+```bash
+# Find large project files
+python main.py search ~/Projects --size-min 100
+
+# Organize project files
+python main.py organize ~/Projects --by extension --recursive
+
+# Find recent work files
+python main.py search ~/Documents --modified-days 7
+```
+
+### 🧹 System Cleanup
+```bash
+# Find all video files
+python main.py search C:/ --extension .mp4 --size-min 500
+
+# Clean empty folders
+python main.py cleanup ~/Downloads
+
+# Find space-wasting duplicates
+python main.py duplicates C:/Users/YourName/ --delete
+```
+
+### 🔄 Re-organization Workflow
+```bash
+# Already organized by extension, want to reorganize by date
+python main.py organize ./Photos --by extension    # Initial organization
+python main.py unpack ./Photos                      # Flatten everything
+python main.py organize ./Photos --by date          # New organization
+
+# Or organize nested folder differently
+python main.py organize ./Photos/Documents --by size
+```
+
+---
+
+## ⚠️ Safety Features
+
+1. **Dry-Run Mode**: Always test with `--dry-run` before actual operations
+2. **Automatic Backups**: History tracking for undo capability
+3. **Duplicate Name Handling**: Automatic suffix addition for conflicts
+4. **Error Handling**: Graceful handling of permission errors and locked files
+5. **Logging**: All operations logged to `logs/organizer.log`
+6. **Non-Destructive**: Original files never modified, only moved/renamed
+
+---
+
+## 🔧 Configuration
+
+### File Categorization (`config/rules.json`)
+Customize how files are categorized by extension:
+
+```json
+{
+  "Images": [".jpg", ".jpeg", ".png", ".gif", ".bmp", ".svg"],
+  "Documents": [".pdf", ".docx", ".txt", ".xlsx", ".pptx"],
+  "Videos": [".mp4", ".mkv", ".avi", ".mov"],
+  "Code": [".py", ".java", ".cpp", ".js", ".html"]
+}
+```
+
+**Supported Categories (70+ extensions):**
+- Images (9 formats)
+- Documents (7 formats)
+- Spreadsheets (4 formats)
+- Presentations (4 formats)
+- Videos (7 formats)
+- Music (7 formats)
+- Archives (7 formats)
+- Code (13 languages)
+- Executables (6 types)
+- Ebooks (4 formats)
+- Databases (4 formats)
+- Fonts (4 formats)
+- 3D Models (5 formats)
+
+### Application Settings (`config/settings.json`)
+```json
+{
+  "exclude_folders": [".git", "node_modules", "__pycache__"]
+}
+```
+
+---
+
+## 💡 Pro Tips
+
+1. **Always dry-run first**: Use `--dry-run` to preview changes
+2. **Combine with system tools**: Pipe output to text files for records
+3. **Use recursive wisely**: Recursive mode organizes each subdirectory independently
+4. **Search before organize**: Use `stats` command to understand folder contents
+5. **Unpack for flexibility**: Reorganize easily by unpacking first
+6. **Automate workflows**: Create bash/PowerShell scripts for repeated tasks
+7. **Regular cleanup**: Schedule periodic duplicate scans and empty folder cleanup
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Feel free to:
+- Submit bug reports
+- Suggest new features
+- Create pull requests
+- Improve documentation
+
+---
+
+## 📄 License
+
+MIT License - Free to use and modify
+
+---
+
+## 👨‍💻 Author
+
+Created as a solution to everyday file management challenges. Designed with real-world use cases in mind.
+
+---
+
+## 📞 Support
+
+For issues, questions, or suggestions:
+- Open an issue on GitHub
+- Check existing documentation
+- Review examples in this README
+
+---
+
+**Happy Organizing! 🎉**
 - Total space usage reporting
 
 ### 🛡️ Safety Features
